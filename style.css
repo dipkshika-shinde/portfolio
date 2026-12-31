@@ -1,7 +1,7 @@
 
-/* =========================
+/* =========================================
    GLOBAL SETTINGS
-========================= */
+========================================= */
 
 :root {
     --bg: #080611;
@@ -56,9 +56,9 @@ section {
 }
 
 
-/* =========================
+/* =========================================
    NAVBAR
-========================= */
+========================================= */
 
 header {
     width: 100%;
@@ -84,7 +84,8 @@ header {
     font-weight: 800;
 }
 
-.logo span, .footer h3 span {
+.logo span,
+.footer h3 span {
     color: var(--primary);
 }
 
@@ -110,7 +111,8 @@ header {
     gap: 12px;
 }
 
-.theme-btn, .menu-btn {
+.theme-btn,
+.menu-btn {
     background: var(--card);
     color: var(--text);
     border: 1px solid var(--border);
@@ -125,9 +127,9 @@ header {
 }
 
 
-/* =========================
+/* =========================================
    HERO SECTION
-========================= */
+========================================= */
 
 .hero {
     min-height: 100vh;
@@ -138,8 +140,19 @@ header {
     gap: 50px;
     position: relative;
     overflow: hidden;
+    isolation: isolate;
+
     background:
-        radial-gradient(ellipse at 75% 45%, rgba(111, 37, 181, 0.19), transparent 45%),
+        radial-gradient(
+            ellipse at 15% 25%,
+            rgba(168, 85, 247, 0.16),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 80% 70%,
+            rgba(121, 40, 202, 0.20),
+            transparent 42%
+        ),
         var(--bg);
 }
 
@@ -199,7 +212,11 @@ header {
 }
 
 .explore-btn {
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
     color: #ffffff;
     border: none;
     box-shadow: 0 8px 25px var(--shadow);
@@ -233,7 +250,9 @@ header {
 }
 
 
-/* HERO IMAGE */
+/* =========================================
+   HERO IMAGE
+========================================= */
 
 .hero-image {
     position: relative;
@@ -301,14 +320,18 @@ header {
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-25px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-25px);
+    }
 }
 
 
-/* =========================
+/* =========================================
    COMMON SECTIONS
-========================= */
+========================================= */
 
 .section {
     padding: 100px 8%;
@@ -336,9 +359,9 @@ header {
 }
 
 
-/* =========================
+/* =========================================
    ABOUT
-========================= */
+========================================= */
 
 .about-container {
     max-width: 850px;
@@ -370,9 +393,9 @@ header {
 }
 
 
-/* =========================
+/* =========================================
    SKILLS
-========================= */
+========================================= */
 
 .skills-grid {
     display: grid;
@@ -410,9 +433,9 @@ header {
 }
 
 
-/* =========================
+/* =========================================
    PROJECTS
-========================= */
+========================================= */
 
 .projects-grid {
     display: grid;
@@ -489,9 +512,9 @@ header {
 }
 
 
-/* =========================
+/* =========================================
    REFERENCES
-========================= */
+========================================= */
 
 .reference-container {
     max-width: 950px;
@@ -554,9 +577,9 @@ header {
 }
 
 
-/* =========================
+/* =========================================
    EDUCATION
-========================= */
+========================================= */
 
 .education-list {
     max-width: 850px;
@@ -601,9 +624,9 @@ header {
 }
 
 
-/* =========================
+/* =========================================
    CERTIFICATES
-========================= */
+========================================= */
 
 .certificate-grid {
     max-width: 800px;
@@ -654,7 +677,9 @@ header {
 }
 
 
-/* CERTIFICATE MODAL */
+/* =========================================
+   CERTIFICATE MODAL
+========================================= */
 
 .certificate-modal {
     display: none;
@@ -697,9 +722,9 @@ header {
 }
 
 
-/* =========================
+/* =========================================
    CONTACT
-========================= */
+========================================= */
 
 .contact-container {
     max-width: 1000px;
@@ -764,9 +789,9 @@ header {
 }
 
 
-/* =========================
+/* =========================================
    SUCCESS TOAST
-========================= */
+========================================= */
 
 .toast {
     position: fixed;
@@ -792,9 +817,9 @@ header {
 }
 
 
-/* =========================
+/* =========================================
    FOOTER
-========================= */
+========================================= */
 
 .footer {
     text-align: center;
@@ -821,12 +846,11 @@ header {
 }
 
 
-/* =========================
+/* =========================================
    RESPONSIVE DESIGN
-========================= */
+========================================= */
 
 @media (max-width: 1000px) {
-
     .nav-links {
         gap: 12px;
     }
@@ -847,7 +871,6 @@ header {
 }
 
 @media (max-width: 850px) {
-
     .menu-btn {
         display: block;
     }
@@ -897,7 +920,6 @@ header {
 }
 
 @media (max-width: 600px) {
-
     .section {
         padding: 75px 6%;
     }
@@ -940,4 +962,540 @@ header {
         right: 15px;
         text-align: center;
     }
+}
+
+
+/* =========================================
+   PREMIUM ANIMATIONS - BLACK & PURPLE
+========================================= */
+
+
+/* ANIMATED HERO BACKGROUND */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 30% 40%,
+            rgba(168,85,247,.20),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 70% 60%,
+            rgba(121,40,202,.20),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 50% 80%,
+            rgba(90,40,160,.14),
+            transparent 28%
+        );
+
+    filter: blur(45px);
+    animation: movingAurora 13s ease-in-out infinite alternate;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .18;
+
+    background-image:
+        radial-gradient(
+            rgba(255,255,255,.5) 1px,
+            transparent 1px
+        );
+
+    background-size: 55px 55px;
+    animation: starMove 25s linear infinite;
+}
+
+@keyframes movingAurora {
+    0% {
+        transform: translate(-5%, -3%) rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: translate(5%, 4%) rotate(12deg) scale(1.12);
+    }
+
+    100% {
+        transform: translate(-3%, 7%) rotate(-10deg) scale(1.05);
+    }
+}
+
+@keyframes starMove {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 110px 110px;
+    }
+}
+
+
+/* FLOATING PARTICLES */
+
+.ambient-particle {
+    position: absolute;
+    width: var(--particle-size, 5px);
+    height: var(--particle-size, 5px);
+    left: var(--particle-left, 50%);
+    top: var(--particle-top, 50%);
+    border-radius: 50%;
+    background: #c084fc;
+    box-shadow: 0 0 15px 3px rgba(168,85,247,.55);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+
+    animation:
+        particleFloat
+        var(--particle-duration, 8s)
+        ease-in-out
+        infinite;
+
+    animation-delay: var(--particle-delay, 0s);
+}
+
+@keyframes particleFloat {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 25px, 0) scale(.5);
+    }
+
+    25% {
+        opacity: .8;
+    }
+
+    70% {
+        opacity: .55;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(35px, -120px, 0) scale(1.3);
+    }
+}
+
+
+/* HOME INTRO ANIMATION */
+
+.intro-pending .hero-content > *,
+.intro-pending .hero-image {
+    opacity: 0;
+}
+
+.intro-ready .hero-content > * {
+    animation: heroReveal 1s ease forwards;
+}
+
+.intro-ready .hero-content > *:nth-child(1) {
+    animation-delay: .2s;
+}
+
+.intro-ready .hero-content > *:nth-child(2) {
+    animation-delay: 1s;
+}
+
+.intro-ready .hero-content > *:nth-child(3) {
+    animation-delay: 1.8s;
+}
+
+.intro-ready .hero-content > *:nth-child(4) {
+    animation-delay: 2.5s;
+}
+
+.intro-ready .hero-content > *:nth-child(5) {
+    animation-delay: 3.1s;
+}
+
+.intro-ready .hero-content > *:nth-child(6) {
+    animation-delay: 3.6s;
+}
+
+.intro-ready .hero-image {
+    animation: photoReveal 1.4s ease 1.2s forwards;
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes photoReveal {
+    from {
+        opacity: 0;
+        transform: translateX(55px) scale(.85);
+        filter: blur(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+
+/* PROFILE PHOTO FLOATING EFFECT */
+
+.profile-frame {
+    animation: profileFloat 5s ease-in-out infinite;
+    transition: box-shadow .4s, border-color .4s;
+}
+
+.profile-frame:hover {
+    box-shadow: 0 0 55px rgba(168,85,247,.5);
+    border-color: #d8b4fe;
+}
+
+@keyframes profileFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    filter: blur(5px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease,
+        filter .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-55px);
+    transition: .9s ease;
+}
+
+.reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(55px);
+    transition: .9s ease;
+}
+
+.reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* STAGGERED CARD ANIMATION */
+
+.skill-card,
+.project-card,
+.education-card,
+.certificate-card {
+    will-change: transform;
+}
+
+.skill-card:hover,
+.project-card:hover,
+.certificate-card:hover {
+    transform: translateY(-12px) scale(1.025);
+    box-shadow: 0 18px 40px rgba(168,85,247,.25);
+}
+
+
+/* PROJECT VISUAL ANIMATION */
+
+.project-visual {
+    position: relative;
+    overflow: hidden;
+}
+
+.project-visual::before {
+    content: "";
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    top: -25%;
+    left: -150%;
+
+    background: linear-gradient(
+        110deg,
+        transparent 35%,
+        rgba(255,255,255,.16) 50%,
+        transparent 65%
+    );
+
+    transform: rotate(15deg);
+    transition: left .8s ease;
+}
+
+.project-card:hover .project-visual::before {
+    left: 100%;
+}
+
+.project-visual span {
+    position: relative;
+    z-index: 1;
+    transition: transform .5s ease;
+}
+
+.project-card:hover .project-visual span {
+    transform: scale(1.3) rotate(8deg);
+}
+
+
+/* SKILL ICON ANIMATION */
+
+.skill-icon {
+    display: inline-block;
+    transition: transform .4s ease;
+}
+
+.skill-card:hover .skill-icon {
+    transform: scale(1.25) rotate(12deg);
+}
+
+
+/* EDUCATION TIMELINE EFFECT */
+
+.education-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.education-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 0;
+    background: #d8b4fe;
+    transition: height .6s ease;
+}
+
+.education-card:hover::after {
+    height: 100%;
+}
+
+
+/* CERTIFICATE GLOW */
+
+.certificate-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.certificate-icon {
+    display: inline-block;
+    transition: transform .5s ease;
+}
+
+.certificate-card:hover .certificate-icon {
+    transform: rotateY(360deg) scale(1.15);
+}
+
+
+/* CONTACT INPUT ANIMATION */
+
+.contact-form input,
+.contact-form textarea {
+    transition:
+        border .3s,
+        box-shadow .3s,
+        transform .3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(168,85,247,.18);
+}
+
+
+/* BUTTON EFFECT */
+
+.btn,
+.view-btn,
+.theme-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all .35s ease;
+}
+
+.btn:active,
+.view-btn:active,
+.theme-btn:active {
+    transform: scale(.96);
+}
+
+.view-btn:hover {
+    box-shadow: 0 0 22px rgba(168,85,247,.45);
+    transform: translateY(-3px);
+}
+
+
+/* NAVBAR LINK UNDERLINE */
+
+.nav-links a {
+    position: relative;
+    padding-bottom: 6px;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: 0;
+    background: var(--primary);
+    transition: width .3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active-link::after {
+    width: 100%;
+}
+
+
+/* FOOTER REVEAL */
+
+.footer {
+    position: relative;
+    overflow: hidden;
+}
+
+.footer h3 {
+    transition: transform .3s ease;
+}
+
+.footer:hover h3 {
+    transform: scale(1.06);
+}
+
+
+/* LIGHT MODE BACKGROUND */
+
+body.light-mode .hero::before {
+    opacity: .55;
+}
+
+body.light-mode .hero::after {
+    opacity: .10;
+}
+
+body.light-mode .ambient-particle {
+    background: #7135a5;
+    box-shadow: 0 0 15px rgba(113,53,165,.45);
+}
+
+
+/* ACCESSIBILITY: REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal,
+    .reveal-left,
+    .reveal-right {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+
+    .intro-pending .hero-content > *,
+    .intro-pending .hero-image {
+        opacity: 1;
+    }
+}
+
+
+/* MOBILE ANIMATION ADJUSTMENTS */
+
+@media (max-width: 600px) {
+    .hero::before {
+        filter: blur(30px);
+    }
+
+    .ambient-particle {
+        opacity: .5;
+    }
+
+    .reveal-left,
+    .reveal-right {
+        transform: translateY(30px);
+    }
+
+    .reveal-left.visible,
+    .reveal-right.visible {
+        transform: translateY(0);
+    }
+}
+
+/* PROJECT SCREENSHOT IMAGES */
+
+.project-visual {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    padding: 2px;
+}
+
+.project-card:hover .project-visual img {
+    transform: scale(1.08);
 }
